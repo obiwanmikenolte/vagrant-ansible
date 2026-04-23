@@ -29,7 +29,9 @@ else:
         print('Overwriting remote')
         subprocess.run(f'cp {admin_home_dir}/.ssh/id_ed25519.pub {provision_dir}/id_ed25519.pub', shell=True)
 
+if not os.path.exists(f'{admin_home_dir}/.ssh/authorized_keys'):
+    subprocess.run(f'cp {provision_dir}/id_ed25519.pub {admin_home_dir}/.ssh/authorized_keys', shell=True)
 if not os.path.exists(f'{admin_home_dir}/.ssh/config'):
-        subprocess.run(f'cp {provision_dir}/ssh_config {admin_home_dir}/.ssh/config', shell=True)
+    subprocess.run(f'cp {provision_dir}/ssh_config {admin_home_dir}/.ssh/config', shell=True)
 
 subprocess.run(f'chown -R {admin_user}:{admin_user} {admin_home_dir}', shell=True)

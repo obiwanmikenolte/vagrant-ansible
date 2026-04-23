@@ -1,9 +1,11 @@
-hosts:
-  controller:
-    ansible_host: 10.42.42.40
-  node1:
-    ansible_host: 10.42.42.41
-  node2:
-    ansible_host: 10.42.42.42
-  node3:
-    ansible_host: 10.42.42.43
+---
+all:
+  hosts:
+    controller:
+      ansible_host: 10.42.42.40
+    node1:
+      ansible_host: 10.42.42.41
+    node2:
+      ansible_host: 10.42.42.42
+    node3:
+      ansible_host: 10.42.42.43
