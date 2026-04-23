@@ -9,7 +9,7 @@ Vagrant.configure("2") do |config|
       vbox.memory = 2048
     end
     box.vm.boot_timeout = 600
-    box.vm.box = "bento/ubuntu-24.04"
+    box.vm.box = "cloud-image/ubuntu-26.04"
     box.vm.hostname = "ansible-controller"
     box.vm.network "private_network", ip: "10.42.42.40"
     box.vm.network "forwarded_port", guest: 80, host: 4080
@@ -27,7 +27,7 @@ Vagrant.configure("2") do |config|
         vbox.memory = 1024
       end
       box.vm.boot_timeout = 600
-      box.vm.box = "bento/ubuntu-24.04"
+      box.vm.box = "cloud-image/ubuntu-26.04"
       box.vm.hostname = "ansible-node#{node}"
       box.vm.network "private_network", ip: "10.42.42.4#{node}"
       box.vm.network "forwarded_port", guest: 80, host: "4#{node}80"

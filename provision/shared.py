@@ -26,7 +26,7 @@ except:
 
 apt_update_file_age = today - modified_date
 
-if apt_update_file_age.days > 5:
+if apt_update_file_age.days > 1:
     logging.info(f"{apt_update_file} is {apt_update_file_age.days} days old. Running apt-get update")
     subprocess.run('apt-get update', shell=True, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
     subprocess.run(f'touch {apt_update_file}', shell=True, check=True)
